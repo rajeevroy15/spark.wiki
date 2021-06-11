@@ -16,12 +16,24 @@ oa.environ['JAVA_HOME'] = '/usr/lib/jvm/java-8-openjdk-amd64'
 oa.environ['SPARK_HOME'] = '/content/spark-2.4.8-bin-hadoop2.7'
 ```
 
+> Find and initiate spark 
+```
+import findspark
+findspark.init('/content/spark-2.4.8-bin-hadoop2.7')
+```
+> Create Spark session 
+
+```
+import pyspark
+from pyspark.sql import SparkSession
+spark  = SparkSession.builder.getOrCreate()
+spark
+```
+
 > Examples
 
 ### > Calculate Pi value 
 ```
-import findspark
-findspark.init('/content/spark-2.4.8-bin-hadoop2.7')
 import random
 from pyspark import SparkContext
 sc = SparkContext(appName="EstimatePi")
@@ -35,4 +47,14 @@ sc.stop()
 ```
 
 
+### > Read CSV file in Spark
+Download a file from https://data.cityofchicago.org/api/views/ijzp-q8t2/rows.csv?accessType=DOWNLOAD
+```
+!wget -o https://data.cityofchicago.org/api/views/ijzp-q8t2/rows.csv?accessType=DOWNLOAD crime-records.csv
+```
+Read CSV file
+```
+rc = spark.read.csv("crime-records.csv", header=True)
+rc.show()
+```
 
